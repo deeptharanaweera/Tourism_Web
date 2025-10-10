@@ -1,8 +1,9 @@
 "use client";
 
+import { auth, db } from "@/lib/firebase";
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { auth } from "@/lib/firebase";
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 
 const AuthContext = createContext(null);
 
@@ -22,6 +23,32 @@ export function AuthProvider({ children }) {
     return () => unsub();
   }, []);
 
+  const signup = async (email, password, firstName, lastName, phone) => {
+    setError(null);
+    try {
+      // Create user with Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      
+      // Save additional user data to Firestore
+      const userData = {
+        firstName,
+        lastName,
+        email,
+        phone,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      // Create user document in Firestore
+      await setDoc(doc(db, "users", user.uid), userData);
+      
+    } catch (error) {
+      setError(error);
+      throw error;
+    }
+  };
+
   const login = async (email, password) => {
     setError(null);
     await signInWithEmailAndPassword(auth, email, password);
@@ -31,7 +58,7 @@ export function AuthProvider({ children }) {
     await signOut(auth);
   };
 
-  const value = useMemo(() => ({ user, loading, error, login, logout }), [user, loading, error]);
+  const value = useMemo(() => ({ user, loading, error, login, logout, signup }), [user, loading, error]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
