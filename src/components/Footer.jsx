@@ -105,7 +105,7 @@ function Footer() {
           <p className={`text-sm transition-colors duration-300 ${
               theme === "dark" ? "text-gray-400" : "text-gray-500"
           }`}>
-            © {new Date().getFullYear()} Serendipity Pvt. All rights reserved.
+            © {new Date().getFullYear()} Deeptha Ranaweera. All rights reserved.
           </p>
           
           <div className="flex space-x-6 mt-4 sm:mt-0">

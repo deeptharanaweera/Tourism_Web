@@ -13,7 +13,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     if (!loading && !user) {
-      router.replace("/admin/login");
+      router.replace("/login");
     }
   }, [user, loading, router]);
 

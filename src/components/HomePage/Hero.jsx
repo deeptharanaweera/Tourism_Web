@@ -87,7 +87,7 @@ export default function Hero() {
                                 <a href="#" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 hover:scale-110">
                                     <span className="sr-only">Condé Nast Traveler</span>
                                     <img 
-                                        src="/clients/conde-nast.svg" 
+                                        src="https://static.wikia.nocookie.net/logopedia/images/e/e6/Cond%C3%A9_Nast_Traveler_old.png/revision/latest?cb=20220113153429" 
                                         alt="Condé Nast Traveler logo" 
                                         className={`h-8 w-auto transition-all duration-300 ${
                                             theme === "dark" ? "grayscale brightness-75" : "grayscale"
@@ -98,7 +98,7 @@ export default function Hero() {
                                 <a href="#" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 hover:scale-110">
                                     <span className="sr-only">TripAdvisor</span>
                                     <img 
-                                        src="/clients/tripadvisor.svg" 
+                                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/TripAdvisor_Logo.svg/2560px-TripAdvisor_Logo.svg.png" 
                                         alt="TripAdvisor logo" 
                                         className={`h-8 w-auto transition-all duration-300 ${
                                             theme === "dark" ? "grayscale brightness-75" : "grayscale"

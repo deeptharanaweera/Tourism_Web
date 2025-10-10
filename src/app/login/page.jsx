@@ -35,17 +35,31 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className={`max-w-md w-full p-8 rounded-2xl shadow-xl transition-all duration-300 ${
-        theme === "dark"
-          ? "bg-gray-800 border border-gray-700 shadow-gray-900/50"
-          : "bg-white border border-gray-200 shadow-gray-200/50"
-      }`}>
+    <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="w-full h-full bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('https://www.colombocourthotel.com/colombocourthotelblog/wp-content/uploads/sites/4/2019/06/9dc45e8efc7ef0ff8051c244e808bb1a.jpg')`
+          }}
+        />
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+      </div>
+      
+      {/* Content - Centered */}
+      <div className="relative z-10 w-full max-w-md">
+        <div className={`w-full p-8 rounded-2xl shadow-xl transition-all duration-300 ${
+          theme === "dark"
+            ? "bg-gray-800/90 border border-gray-700 shadow-gray-900/50 backdrop-blur-md"
+            : "bg-white/90 border border-gray-200 shadow-gray-200/50 backdrop-blur-md"
+        }`}>
         <div className="text-center mb-8">
           <h1 className={`text-3xl font-bold mb-2 transition-colors duration-300 ${
             theme === "dark" ? "text-gray-100" : "text-gray-900"
           }`}>
-            Admin Login
+            Login
           </h1>
           <p className={`transition-colors duration-300 ${
             theme === "dark" ? "text-gray-400" : "text-gray-600"
@@ -147,11 +161,18 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <p className={`text-sm transition-colors duration-300 ${
-            theme === "dark" ? "text-gray-400" : "text-gray-600"
-          }`}>
-            Protected by secure authentication
-          </p>
+                    <p className={`text-sm transition-colors duration-300 ${theme === "dark" ? "text-gray-400" : "text-gray-600"
+                        }`}>
+                        Don't have an account?{" "}
+                        <a 
+                            href="/signup" 
+                            className={`font-medium hover:underline transition-colors duration-300 ${theme === "dark" ? "text-blue-400 hover:text-blue-300" : "text-blue-600 hover:text-blue-500"
+                            }`}
+                        >
+                            Sign up
+                        </a>
+                    </p>
+                </div>
         </div>
       </div>
     </div>
